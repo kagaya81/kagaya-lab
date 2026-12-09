@@ -225,6 +225,15 @@
         links: [{ label: "Open", url: "https://claude.ai/artifact/GawpWjVLtEb3YVBzt1YWVP", icon: "open" }]
       },
       {
+        title: "HDB Home Twin",
+        coverTitle: "HDB Home Twin",
+        coverSub: "Smart home, in 3D",
+        cover: "home", coverColor: "#FFE7B8", coverText: "#0A0A0A",
+        desc: "A 3D model of my HDB flat that connects to Home Assistant, so I can see and control the smart devices at home from the model.",
+        tags: ["home automation", "home assistant", "3d", "claude artifact"],
+        links: [{ label: "Open", url: "https://claude.ai/artifact/VYUExkgD71NCnZYsF6Z5M1", icon: "open" }]
+      },
+      {
         title: "Experiment #1",
         cover: "empty",
         comingSoon: true,
@@ -276,8 +285,21 @@
           s += box(a, b, c, d, 0.6, h, g);
           s += box(a+0.6, b+0.6, c-0.6, d-0.6, h, h+0.6, gl);
         });
+      } else if (kind === "home") {
+        // a cut-away room: floor, two walls, sofa, table, lamp and a glowing light
+        s += box(0, 0, 10, 10, -0.5, 0, ["#E9DCC4","#D6C5A6","#BFAA86"]);
+        s += box(0, 0, 10, 0.4, 0, 5, ["#FFFFFF","#F2EEE6","#E0D9CC"]);
+        s += box(0, 0, 0.4, 10, 0, 5, ["#FFFFFF","#F7F3EC","#E0D9CC"]);
+        s += `<polygon points="${P(0.4,2.5,2)} ${P(0.4,6,2)} ${P(0.4,6,4)} ${P(0.4,2.5,4)}" fill="#BFE3FF"/>`;
+        s += `<circle cx="${P(5,5,4.6).split(",")[0]}" cy="${P(5,5,4.6).split(",")[1]}" r="70" fill="#FFD25A" opacity=".28"/>`;
+        s += box(1, 2, 3, 7, 0, 1.1, ["#6AA6DB","#4682BC","#2F6A9E"]);
+        s += box(1, 2, 1.6, 7, 1.1, 2.2, ["#6AA6DB","#4682BC","#2F6A9E"]);
+        s += box(4.5, 3.5, 6.5, 5.5, 0, 0.9, ["#C58A5A","#A8703F","#8A5A30"]);
+        s += box(7.6, 1.2, 8.4, 2.0, 0, 3.2, ["#3A3A3A","#2A2A2A","#1A1A1A"]);
+        s += box(7.1, 0.8, 8.9, 2.4, 3.2, 3.9, ["#FFE08A","#FFD25A","#E8B93A"]);
+        s += box(4.9, 3.9, 5.5, 4.5, 0.9, 1.6, ["#A4E0C4","#6FC4A2","#479F7F"]);
       }
-      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="translate(40,${kind === "tower" ? 250 : 110})">${s}</g></svg>`;
+      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="translate(40,${kind === "tower" ? 250 : kind === "home" ? 170 : 110})">${s}</g></svg>`;
     }
 
     function coverHTML(p) {
