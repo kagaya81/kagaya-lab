@@ -61,16 +61,15 @@
     .portrait .initials { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; font-size: clamp(80px, 12vw, 150px); color: var(--black); letter-spacing: -0.04em; }
 
     /* Education band */
-    .edu { background: var(--accent); color: #fff; padding: 112px 0; }
-    .edu .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
-    .edu h2 { font-size: clamp(48px, 6.5vw, 84px); }
-    .edu .lede { font-size: 19px; max-width: 26em; margin-top: 22px; }
-    .edu-list { display: grid; gap: 52px; }
-    .edu-group { display: grid; gap: 28px; }
-    .edu-group-title { font-size: 21px; font-weight: 700; color: #fff; padding-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,.45); }
-    .edu-card { background: var(--paper); color: var(--text); border-radius: 16px; padding: 36px; box-shadow: 12px 12px 0 var(--black); }
-    .edu-card h4 { font-size: clamp(26px, 2.7vw, 34px); line-height: 1.02; }
-    .edu-card p { color: var(--muted); margin-top: 14px; }
+    .edu { background: var(--accent); color: #fff; padding: 120px 0 130px; }
+    .edu h2 { font-size: clamp(48px, 7vw, 92px); }
+    .edu .lede { font-size: 19px; max-width: 34em; margin-top: 16px; }
+    .edu .item p { color: #E4ECFF; }
+    .edu .tags li { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+    .edu .btn { background: var(--black); border-color: var(--black); }
+    .edu .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+    .edu .btn.ghost:hover { box-shadow: 4px 4px 0 var(--black); }
+    .kicker { display: block; font-family: "DM Sans", sans-serif; font-stretch: 100%; letter-spacing: 0; font-size: 15px; font-weight: 700; margin-bottom: 6px; opacity: .85; width: 100%; }
 
     /* Tags */
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; list-style: none; }
@@ -121,9 +120,8 @@
     @media (max-width: 860px) {
       .hero .wrap { grid-template-columns: 1fr; min-height: auto; padding-top: 56px; }
       .portrait { justify-self: start; width: 62%; order: -1; margin-left: 22px; }
-      .edu .wrap, .grid { grid-template-columns: 1fr; }
-      .edu { padding: 80px 0; }
-      .edu-card { padding: 26px; box-shadow: 8px 8px 0 var(--black); }
+      .grid { grid-template-columns: 1fr; }
+      .edu { padding: 88px 0 96px; }
       .lab { padding: 88px 0 96px; }
       .tools { padding: 80px 0 88px; }
       .tool-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
@@ -163,11 +161,9 @@
   <!-- ===================== EDUCATION ===================== -->
   <section class="edu" id="education">
     <div class="wrap">
-      <div>
-        <h2 class="display">Education<br />lab</h2>
-        <p class="lede">Practice and games for learning, built the same way as everything else here: small, fun, and always improving.</p>
-      </div>
-      <div class="edu-list" id="edu-list"></div>
+      <h2 class="display">Education lab</h2>
+      <p class="lede">Practice and games for learning, built the same way as everything else here: small, fun, and always improving.</p>
+      <div class="grid" id="edu-grid"></div>
     </div>
   </section>
 
@@ -209,13 +205,15 @@
     //  icon:  "open", "source" or "download"
     // ============================================================
 
-    // Cards in the blue "Education lab" band.
-    //  group: the sub-heading the card sits under. Cards with the same
-    //  group are shown together, in the order the groups first appear.
+    // Cards in the blue "Education lab" band (same fields as Lab experiments).
+    //  group: the sub-category shown above the card's title
     const education = [
       {
         group: "Primary school practice",
         title: "P4 Maths Quest",
+        coverTitle: "P4 Maths Quest",
+        coverSub: "Answer, score, level up",
+        cover: "maths", coverColor: "#FFF1C2", coverText: "#0A0A0A",
         desc: "Maths practice for Primary 4, played as a quest. Answer questions to earn points and keep going.",
         tags: ["education", "primary 4", "maths"],
         links: [
@@ -226,6 +224,9 @@
       {
         group: "Game-based learning",
         title: "Digital Twin Cities",
+        coverTitle: "Digital Twin Cities",
+        coverSub: "Build. Research. Outscore.",
+        cover: "city", coverColor: "#0E1B3D", coverText: "#FFFFFF",
         desc: "A city-building strategy game. Grow your city, research upgrades and outscore other players.",
         tags: ["game", "strategy", "city building"],
         links: [{ label: "Play", url: "https://digital-twin-cities.onrender.com/", icon: "open" }],
@@ -234,13 +235,17 @@
       {
         group: "E-learning modules",
         title: "SCORM courses with interactive 3D",
+        coverTitle: "Interactive 3D lessons",
+        coverSub: "SCORM, for any LMS",
+        cover: "scorm", coverColor: "#E5E0FF", coverText: "#0A0A0A",
         desc: "Online course packages that run in any learning platform (LMS), with 3D models learners can rotate, zoom and explore instead of just reading about them.",
         tags: ["scorm", "lms", "3d", "e-learning"]
       }
     ];
 
     // Cards in the "Lab experiments" grid
-    //  cover: "city", "tower", "empty", or an image file name like "my-game.png"
+    //  cover: "city", "tower", "home", "maths", "scorm", "empty",
+    //         or an image file name like "my-game.png"
     //  coverColor: background colour behind the drawn cover
     //  comingSoon: true shows a "Coming soon" badge and no buttons
     const experiments = [
@@ -326,6 +331,28 @@
           s += box(a, b, c, d, 0.6, h, g);
           s += box(a+0.6, b+0.6, c-0.6, d-0.6, h, h+0.6, gl);
         });
+      } else if (kind === "maths") {
+        const cols = [["#F6B9C4","#E58C9D","#C4677A"],["#9CCBF0","#6AA6DB","#4682BC"],["#A4E0C4","#6FC4A2","#479F7F"],["#F7CD52","#E3AD2C","#C38F16"]];
+        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#F2DD95"/>`;
+        // a staircase of number blocks, one column per step
+        [1,2,3,4].forEach((h, i) => {
+          for (let z = 0; z < h * 1.6; z += 1.6) s += box(1 + i * 2.6, 4, 3.2 + i * 2.6, 6.2, z, z + 1.5, cols[i]);
+        });
+        s += box(10.6, 3.4, 11.4, 4.2, 6.4, 9.6, ["#14233A","#14233A","#0A0A0A"]);
+        s += `<polygon points="${P(11.4,3.8,9.6)} ${P(11.4,6.6,8.9)} ${P(11.4,3.8,8.2)}" fill="#E5484D"/>`;
+        [["+",470,-70],["−",580,-125],["×",680,-60],["÷",560,-5]].forEach(([t,x,y]) =>
+          s += `<text x="${x}" y="${y}" font-family="Archivo, sans-serif" font-weight="900" font-size="54" fill="#14233A" opacity=".85">${t}</text>`);
+      } else if (kind === "scorm") {
+        // a tablet with a 3D building model and an orbit ring showing it can rotate
+        s += box(0.5, 1, 11.5, 9, 0, 0.5, ["#2B2B35","#1D1D25","#121218"]);
+        s += box(1.1, 1.6, 10.9, 8.4, 0.5, 0.55, ["#FFFFFF","#EEE","#DDD"]);
+        const g = ["#FFFFFF","#E4E9EC","#C7D0D6"], acc = ["#B7A8FF","#9583F0","#7663D6"];
+        s += box(3.5, 3.2, 8.5, 6.8, 0.55, 1.1, acc);
+        s += box(4.2, 3.8, 6.2, 5.8, 1.1, 6.5, g);
+        s += box(6.5, 3.8, 7.9, 5.2, 1.1, 4.5, g);
+        const [cx, cy] = P(6, 5, 3.6).split(",").map(Number);
+        s += `<ellipse cx="${cx}" cy="${cy}" rx="190" ry="58" fill="none" stroke="#14233A" stroke-width="5" stroke-dasharray="14 10"/>`;
+        s += `<polygon points="${cx + 182},${cy - 14} ${cx + 206},${cy + 6} ${cx + 176},${cy + 14}" fill="#14233A"/>`;
       } else if (kind === "home") {
         // a cut-away room: floor, two walls, sofa, table, lamp and a glowing light
         s += box(0, 0, 10, 10, -0.5, 0, ["#E9DCC4","#D6C5A6","#BFAA86"]);
@@ -340,7 +367,7 @@
         s += box(7.1, 0.8, 8.9, 2.4, 3.2, 3.9, ["#FFE08A","#FFD25A","#E8B93A"]);
         s += box(4.9, 3.9, 5.5, 4.5, 0.9, 1.6, ["#A4E0C4","#6FC4A2","#479F7F"]);
       }
-      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="translate(40,${kind === "tower" ? 250 : kind === "home" ? 170 : 110})">${s}</g></svg>`;
+      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="translate(40,${kind === "tower" ? 250 : kind === "home" ? 170 : kind === "maths" ? 190 : kind === "scorm" ? 150 : 110})">${s}</g></svg>`;
     }
 
     function coverHTML(p) {
@@ -355,27 +382,16 @@
         : `<div class="cover">${art}${label}</div>`;
     }
 
-    const groups = [...new Set(education.map(e => e.group || ""))];
-    document.getElementById("edu-list").innerHTML = groups.map(g => `
-      <div class="edu-group">
-        ${g ? `<h3 class="edu-group-title">${esc(g)}</h3>` : ""}
-        ${education.filter(e => (e.group || "") === g).map(e => `
-          <article class="edu-card">
-            <h4 class="display">${esc(e.title)}</h4>
-            <p>${esc(e.desc)}${e.note ? ` <em>${esc(e.note)}</em>` : ""}</p>
-            ${tagsHTML(e.tags)}
-            ${linksHTML(e.links)}
-          </article>`).join("")}
-      </div>`).join("");
-
-    document.getElementById("grid").innerHTML = experiments.map(p => `
+    const itemHTML = p => `
       <article class="item">
         ${coverHTML(p)}
-        <h3 class="display">${esc(p.title)}${p.comingSoon ? ' <span class="badge">Coming soon</span>' : ""}</h3>
+        <h3 class="display">${p.group ? `<span class="kicker">${esc(p.group)}</span>` : ""}${esc(p.title)}${p.comingSoon ? ' <span class="badge">Coming soon</span>' : ""}</h3>
         <p>${esc(p.desc)}${p.note ? ` <em>${esc(p.note)}</em>` : ""}</p>
         ${tagsHTML(p.tags)}
         ${p.comingSoon ? "" : linksHTML(p.links)}
-      </article>`).join("");
+      </article>`;
+    document.getElementById("edu-grid").innerHTML = education.map(itemHTML).join("");
+    document.getElementById("grid").innerHTML = experiments.map(itemHTML).join("");
 
     document.getElementById("tool-grid").innerHTML = tools.map(t => `
       <article class="tool">
