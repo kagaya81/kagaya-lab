@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kagaya Lieu — kagaya lab</title>
-  <meta name="description" content="Kagaya Lieu builds games, learning tools and 3D models on the web." />
+  <meta name="description" content="Kagaya Lieu builds games, learning tools, 3D models and automation on the web." />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,6 +74,7 @@
 
     /* Tags */
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; list-style: none; }
+    .tags:last-child { margin-bottom: 0; }
     .tags li { font-size: 13.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; background: #fff; }
 
     /* Experiments */
@@ -98,6 +99,17 @@
     .cover.placeholder { box-shadow: none; border: 2px dashed #A8A8A2; display: grid; place-items: center; color: var(--muted); }
     .badge { font-family: "DM Sans", sans-serif; font-stretch: 100%; letter-spacing: 0; font-size: 13px; font-weight: 700; border: 2px solid var(--black); border-radius: 999px; padding: 1px 10px; }
 
+    /* Tools */
+    .tools { background: var(--black); color: #fff; padding: 112px 0 120px; }
+    .tools h2 { font-size: clamp(44px, 6vw, 80px); }
+    .tools .lede { margin-top: 16px; font-size: 19px; color: #C9C9C9; max-width: 34em; }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+    .tool { border-top: 4px solid var(--accent); padding-top: 22px; }
+    .tool h3 { font-size: 26px; line-height: 1.05; }
+    .tool p { color: #C9C9C9; margin-top: 12px; }
+    .tool .tags li { background: transparent; color: #C9C9C9; border-color: #3A3A3A; }
+    .tools + footer { border-top: 1px solid #262626; }
+
     /* Footer */
     footer { background: var(--black); color: #C9C9C9; padding: 40px 0; }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -113,6 +125,8 @@
       .edu { padding: 80px 0; }
       .edu-card { padding: 26px; box-shadow: 8px 8px 0 var(--black); }
       .lab { padding: 88px 0 96px; }
+      .tools { padding: 80px 0 88px; }
+      .tool-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
       .grid { gap: 64px; margin-top: 44px; }
       .cover { box-shadow: 7px 7px 0 var(--black); }
       .cover .sub { display: none; }
@@ -166,6 +180,15 @@
     </div>
   </section>
 
+  <!-- ===================== TOOLS ===================== -->
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <h2 class="display">Tools &amp; automation</h2>
+      <p class="lede">Things I build to save time at work. They aren't public, so here's what each one does.</p>
+      <div class="tool-grid" id="tool-grid"></div>
+    </div>
+  </section>
+
   <!-- ===================== FOOTER ===================== -->
   <footer>
     <div class="wrap">
@@ -207,6 +230,12 @@
         tags: ["game", "strategy", "city building"],
         links: [{ label: "Play", url: "https://digital-twin-cities.onrender.com/", icon: "open" }],
         note: "Runs on free hosting, so the first load can take up to a minute."
+      },
+      {
+        group: "E-learning modules",
+        title: "SCORM courses with interactive 3D",
+        desc: "Online course packages that run in any learning platform (LMS), with 3D models learners can rotate, zoom and explore instead of just reading about them.",
+        tags: ["scorm", "lms", "3d", "e-learning"]
       }
     ];
 
@@ -239,6 +268,25 @@
         comingSoon: true,
         desc: "My next idea. Details soon.",
         tags: ["experiment"]
+      }
+    ];
+
+    // Items in the "Tools & automation" section (no links needed)
+    const tools = [
+      {
+        title: "WhatsApp bot",
+        desc: "Reads incoming WhatsApp messages and replies automatically, so routine questions and requests get answered without waiting.",
+        tags: ["chatbot", "messaging", "automation"]
+      },
+      {
+        title: "Module Packer app",
+        desc: "Bundles learning materials into ready-to-upload course modules in a few clicks, instead of packaging each one by hand.",
+        tags: ["app", "e-learning", "productivity"]
+      },
+      {
+        title: "Browser automation scripts",
+        desc: "Python scripts that drive the web browser through repetitive tasks, like filling in forms and collecting information, to save hours of manual clicking.",
+        tags: ["python", "browser automation", "productivity"]
       }
     ];
 
@@ -334,6 +382,13 @@
         <p>${esc(p.desc)}${p.note ? ` <em>${esc(p.note)}</em>` : ""}</p>
         ${tagsHTML(p.tags)}
         ${p.comingSoon ? "" : linksHTML(p.links)}
+      </article>`).join("");
+
+    document.getElementById("tool-grid").innerHTML = tools.map(t => `
+      <article class="tool">
+        <h3 class="display">${esc(t.title)}</h3>
+        <p>${esc(t.desc)}</p>
+        ${tagsHTML(t.tags)}
       </article>`).join("");
 
     document.getElementById("year").textContent = new Date().getFullYear();
