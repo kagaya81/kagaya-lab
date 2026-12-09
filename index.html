@@ -678,6 +678,17 @@
         desc: "A 3D model of my HDB flat that connects to Home Assistant, so I can see and control the smart devices at home from the model.",
         tags: ["home automation", "home assistant", "3d", "claude artifact"],
         links: [{ label: "Open", url: "https://claude.ai/artifact/VYUExkgD71NCnZYsF6Z5M1", icon: "open" }]
+      },
+      {
+        title: "Route Trainer",
+        coverTitle: "Route Trainer",
+        coverSub: "A pixel-art concept test",
+        cover: "pixel", coverColor: "#BFE6F2", coverText: "#252320",
+        badge: "Concept",
+        arrowNote: "↖ try the controls!",
+        desc: "A pixel-art test inspired by handheld RPGs. Walk a trainer along a riverside route and over a wooden bridge with the arrow keys, and press Space to throw and catch a ball.",
+        tags: ["game", "pixel art", "canvas", "claude artifact"],
+        links: [{ label: "Play", url: "https://claude.ai/artifact/NsW5gHSMsXefnhEye9gaJk", icon: "open" }]
       }
     ];
 
@@ -711,7 +722,32 @@
     const linksHTML = links => !links ? "" : `<div class="card-actions">${links.map((l, i) =>
       `<a class="btn${i ? " ghost" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`).join("")}</div>`;
 
+    // pixel-art scene for "pixel" covers: grass, a river, a wooden bridge and a trainer
+    function pixelSVG(bg) {
+      const C = 20, r = (x, y, w, h, c) => `<rect x="${x*C}" y="${y*C}" width="${w*C}" height="${h*C}" fill="${c}"/>`;
+      let s = r(0, 0, 40, 25, bg);
+      [[24,3],[33,6],[29,1]].forEach(([x,y]) => s += r(x,y,3,1,"#FFFFFF") + r(x-1,y+1,5,1,"#FFFFFF"));
+      s += r(0, 14, 40, 3, "#7CC36A");
+      for (let x = 0; x < 40; x += 3) s += r(x + (x % 2), 15 + (x % 2), 1, 1, "#5FA552");
+      s += r(0, 17, 40, 3, "#4FA3D9");
+      for (let x = 1; x < 40; x += 4) s += r(x, 18 + (x % 2), 2, 1, "#8FD0F2");
+      s += r(0, 20, 40, 5, "#8BCF73");
+      for (let x = 2; x < 40; x += 3) s += r(x, 21 + (x % 3), 1, 1, "#6DB35D");
+      s += r(24, 22, 16, 2, "#E6CF94");
+      for (let y = 16; y < 21; y++) s += r(28, y, 5, 1, y % 2 ? "#B5793E" : "#9C6532");
+      s += r(27, 16, 1, 5, "#6E4422") + r(33, 16, 1, 5, "#6E4422");
+      [[36,10],[23,11]].forEach(([x,y]) => {
+        s += r(x, y, 4, 3, "#3E8A47") + r(x - 1, y + 1, 6, 2, "#3E8A47") + r(x, y, 2, 1, "#5DB065") + r(x + 1, y + 3, 2, 2, "#7A5230");
+      });
+      const sprite = ["..RRR...",".RRRRR..","..WWW...","..WKW...","..WWW...",".BBBBB..","WBBBBBW.",".BBBBB..","..N.N...","..N.N...",".KK.KK.."];
+      const pal = { R: "#E5484D", W: "#FFE1C4", K: "#252320", B: "#3D6FD1", N: "#2B3550" };
+      sprite.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) s += `<rect x="${(46 + x) * 10}" y="${(38 + y) * 10}" width="10" height="10" fill="${pal[ch]}"/>`; }));
+      s += `<rect x="560" y="400" width="30" height="15" fill="#E5484D"/><rect x="560" y="415" width="30" height="15" fill="#FFFFFF"/><rect x="570" y="410" width="10" height="10" fill="#252320"/>`;
+      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`;
+    }
+
     function isoSVG(kind, bg) {
+      if (kind === "pixel") return pixelSVG(bg);
       const U = 22, OX = 560, OY = 120;
       const P = (x, y, z = 0) => [OX + (x - y) * U * 0.866, OY + (x + y) * U * 0.5 - z * U].join(",");
       const box = (x0, y0, x1, y1, z0, z1, c) => {
