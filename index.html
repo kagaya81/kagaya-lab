@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — kagaya lab</title>
+  <meta name="description" content="Your Name builds games, learning tools and 3D models on the web." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0A0A0A;
+      --paper: #FAFAF7;
+      --accent: #2F6BFF;      /* your colour: change this one value to re-theme */
+      --accent-dark: #1C4FD6;
+      --text: #1A1A1A;
+      --muted: #55575C;
+      --line: #D9D9D4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--text); font-family: "DM Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+    .display { font-family: "Archivo", "Arial Black", sans-serif; font-weight: 900; font-stretch: 125%; letter-spacing: -0.03em; line-height: 0.95; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 15px; text-decoration: none;
+      padding: 10px 18px; border-radius: 8px; border: 2px solid var(--black);
+      background: var(--black); color: #fff; transition: transform .15s, box-shadow .15s;
+    }
+    .btn.ghost { background: transparent; color: var(--black); }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--black); }
+    .btn.ghost:hover { box-shadow: 4px 4px 0 var(--black); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* Hero */
+    .hero { background: var(--black); color: #fff; overflow: hidden; }
+    .hero .wrap { min-height: 100vh; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 40px; padding-top: 64px; padding-bottom: 64px; }
+    .wordmark { font-size: clamp(76px, 13vw, 176px); color: var(--paper); }
+    .hero p { font-size: clamp(20px, 2.1vw, 27px); line-height: 1.3; max-width: 17em; margin-top: 28px; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 5px 5px 0 var(--accent-dark); }
+    .hero .btn.primary:hover { box-shadow: 7px 7px 0 var(--accent-dark); }
+    .hero .btn.ghost { color: #fff; border-color: #fff; }
+    .hero .btn.ghost:hover { box-shadow: 4px 4px 0 #fff; }
+    .status { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 15px; color: #C9C9C9; }
+    .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #3BD16F; }
+    .portrait { justify-self: end; position: relative; width: min(100%, 440px); aspect-ratio: 1; }
+    .portrait::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); transform: translate(-22px, 22px); }
+    .portrait .face {
+      position: absolute; inset: 0; border-radius: 50%; background: #fff; border: 6px solid var(--black);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .portrait .initials { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; font-size: clamp(80px, 12vw, 150px); color: var(--black); letter-spacing: -0.04em; }
+
+    /* Education band */
+    .edu { background: var(--accent); color: #fff; padding: 112px 0; }
+    .edu .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+    .edu h2 { font-size: clamp(48px, 6.5vw, 84px); }
+    .edu .lede { font-size: 19px; max-width: 26em; margin-top: 22px; }
+    .edu-list { display: grid; gap: 28px; }
+    .edu-card { background: var(--paper); color: var(--text); border-radius: 16px; padding: 36px; box-shadow: 12px 12px 0 var(--black); }
+    .edu-card h3 { font-size: clamp(26px, 2.7vw, 34px); line-height: 1.02; }
+    .edu-card p { color: var(--muted); margin-top: 14px; }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; list-style: none; }
+    .tags li { font-size: 13.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; background: #fff; }
+
+    /* Experiments */
+    .lab { padding: 120px 0 130px; }
+    .lab h2 { font-size: clamp(48px, 7vw, 92px); }
+    .lab .lede { margin-top: 16px; font-size: 19px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 48px; margin-top: 64px; }
+    .cover {
+      aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; position: relative;
+      box-shadow: 10px 10px 0 var(--black); display: block; text-decoration: none;
+    }
+    .cover svg, .cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .cover .title {
+      position: absolute; left: 7%; top: 50%; transform: translateY(-50%);
+      font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; letter-spacing: -0.03em;
+      font-size: clamp(28px, 3.6vw, 46px); line-height: 0.95; max-width: 52%;
+    }
+    .cover .sub { display: block; font-family: "DM Sans", sans-serif; font-weight: 500; font-stretch: 100%; letter-spacing: 0; font-size: 14px; line-height: 1.4; margin-top: 14px; }
+    .item h3 { font-size: clamp(26px, 2.7vw, 34px); line-height: 1.05; margin-top: 30px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .item p { color: var(--muted); margin-top: 10px; max-width: 34em; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cover.placeholder { box-shadow: none; border: 2px dashed #A8A8A2; display: grid; place-items: center; color: var(--muted); }
+    .badge { font-family: "DM Sans", sans-serif; font-stretch: 100%; letter-spacing: 0; font-size: 13px; font-weight: 700; border: 2px solid var(--black); border-radius: 999px; padding: 1px 10px; }
+
+    /* Footer */
+    footer { background: var(--black); color: #C9C9C9; padding: 40px 0; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    footer .mark { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; color: #fff; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+    footer .right { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+    footer .right a { color: #fff; display: flex; }
+    footer svg { width: 22px; height: 22px; }
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; min-height: auto; padding-top: 56px; }
+      .portrait { justify-self: start; width: 62%; order: -1; margin-left: 22px; }
+      .edu .wrap, .grid { grid-template-columns: 1fr; }
+      .edu { padding: 80px 0; }
+      .edu-card { padding: 26px; box-shadow: 8px 8px 0 var(--black); }
+      .lab { padding: 88px 0 96px; }
+      .grid { gap: 64px; margin-top: 44px; }
+      .cover { box-shadow: 7px 7px 0 var(--black); }
+      .cover .sub { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="display wordmark">kagaya<br />lab</h1>
+        <p>Your Name builds games, learning tools and 3D models on the web.</p>
+        <div class="actions">
+          <a class="btn primary" href="#lab">See the projects</a>
+          <a class="btn ghost" href="https://github.com/kagaya81" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="status">Open to collaborations</div>
+      </div>
+
+      <!-- To use your own picture: put photo.jpg next to index.html and
+           replace the <span class="initials"> line with: <img src="photo.jpg" alt="Your Name" /> -->
+      <div class="portrait" aria-hidden="true">
+        <div class="face"><span class="initials">YN</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section class="edu" id="education">
+    <div class="wrap">
+      <div>
+        <h2 class="display">Education<br />lab</h2>
+        <p class="lede">Practice for primary school, built the same way as the games: small, fun, and always improving.</p>
+      </div>
+      <div class="edu-list" id="edu-list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIMENTS ===================== -->
+  <section class="lab" id="lab">
+    <div class="wrap">
+      <h2 class="display">Lab experiments</h2>
+      <p class="lede">Small things I build, ship and learn from.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="wrap">
+      <a class="mark" href="#">kagaya lab</a>
+      <div class="right">
+        <a href="https://github.com/kagaya81" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <span>© <span id="year"></span> Your Name</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    //  EDIT YOUR PROJECTS HERE
+    //  links: list of buttons. The first one is the solid button.
+    //  icon:  "open", "source" or "download"
+    // ============================================================
+
+    // Cards in the blue "Education lab" band
+    const education = [
+      {
+        title: "P4 Maths Quest",
+        desc: "Maths practice for Primary 4, played as a quest. Answer questions to earn points and keep going.",
+        tags: ["education", "primary 4", "maths"],
+        links: [
+          { label: "Start practising", url: "https://kagaya81.github.io/P4-Maths-Quest/", icon: "open" },
+          { label: "Source", url: "https://github.com/kagaya81/P4-Maths-Quest", icon: "source" }
+        ]
+      }
+    ];
+
+    // Cards in the "Lab experiments" grid
+    //  cover: "city", "tower", "empty", or an image file name like "my-game.png"
+    //  coverColor: background colour behind the drawn cover
+    //  comingSoon: true shows a "Coming soon" badge and no buttons
+    const experiments = [
+      {
+        title: "Digital Twin Cities",
+        coverTitle: "Digital Twin Cities",
+        coverSub: "Build. Research. Outscore.",
+        cover: "city", coverColor: "#0E1B3D", coverText: "#FFFFFF",
+        desc: "A city-building strategy game. Grow your city, research upgrades and outscore other players.",
+        tags: ["game", "strategy", "city building"],
+        links: [{ label: "Open", url: "https://digital-twin-cities.onrender.com/", icon: "open" }],
+        note: "Runs on free hosting, so the first load can take up to a minute."
+      },
+      {
+        title: "Aurelle of Tampines 3D",
+        coverTitle: "Aurelle of Tampines",
+        coverSub: "An unofficial 3D model",
+        cover: "tower", coverColor: "#BFEBD7", coverText: "#0A0A0A",
+        desc: "An unofficial 3D model of the Aurelle of Tampines development that you can turn and explore in the browser.",
+        tags: ["3d", "architecture", "claude artifact"],
+        links: [{ label: "Open", url: "https://claude.ai/artifact/GawpWjVLtEb3YVBzt1YWVP", icon: "open" }]
+      },
+      {
+        title: "Experiment #1",
+        cover: "empty",
+        comingSoon: true,
+        desc: "My next idea. Details soon.",
+        tags: ["experiment"]
+      }
+    ];
+
+    // ---------------- No need to edit below ----------------
+    const ICONS = {
+      open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+      download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
+      source: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>'
+    };
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const tagsHTML = t => t && t.length ? `<ul class="tags">${t.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+    const linksHTML = links => !links ? "" : `<div class="actions-row">${links.map((l, i) =>
+      `<a class="btn${i ? " ghost" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`).join("")}</div>`;
+
+    // isometric drawing helpers for the covers
+    function isoSVG(kind, bg) {
+      const U = 22, OX = 560, OY = 120;
+      const P = (x, y, z = 0) => [OX + (x - y) * U * 0.866, OY + (x + y) * U * 0.5 - z * U].join(",");
+      const box = (x0, y0, x1, y1, z0, z1, c) => {
+        let s = `<polygon points="${P(x0,y1,z0)} ${P(x1,y1,z0)} ${P(x1,y1,z1)} ${P(x0,y1,z1)}" fill="${c[1]}"/>`
+              + `<polygon points="${P(x1,y0,z0)} ${P(x1,y1,z0)} ${P(x1,y1,z1)} ${P(x1,y0,z1)}" fill="${c[2]}"/>`
+              + `<polygon points="${P(x0,y0,z1)} ${P(x1,y0,z1)} ${P(x1,y1,z1)} ${P(x0,y1,z1)}" fill="${c[0]}"/>`;
+        for (let z = z0 + 0.7; z < z1 - 0.2; z += 0.7)
+          s += `<polyline points="${P(x0,y1,z)} ${P(x1,y1,z)} ${P(x1,y0,z)}" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/>`;
+        return s;
+      };
+      let s = "";
+      if (kind === "city") {
+        const pal = [["#9CCBF0","#6AA6DB","#4682BC"],["#F7CD52","#E3AD2C","#C38F16"],["#F6B9C4","#E58C9D","#C4677A"],["#A4E0C4","#6FC4A2","#479F7F"]];
+        // stars
+        for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 137) % 800}" cy="${(i * 71) % 200}" r="${i % 3 ? 1 : 1.8}" fill="#fff" opacity=".5"/>`;
+        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#22325E"/>`;
+        const blocks = [];
+        for (let gx = 0; gx < 4; gx++) for (let gy = 0; gy < 4; gy++) {
+          const h = 1.5 + ((gx * 7 + gy * 13) % 6) * 0.9;
+          blocks.push([gx * 3 + 0.4, gy * 3 + 0.4, gx * 3 + 2.4, gy * 3 + 2.4, 0, h, pal[(gx + gy * 3) % 4]]);
+        }
+        blocks.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1])).forEach(b => s += box(...b));
+      } else if (kind === "tower") {
+        const g = ["#FFFFFF","#E4E9EC","#C7D0D6"], gl = ["#7FD3B1","#53B892","#3A9877"];
+        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#9FDBC1"/>`;
+        s += box(1, 1, 11, 11, 0, 0.6, ["#E9F2EE","#CFDDD7","#B4C6BE"]);
+        [[2,2,5,5,13],[7,2,10,5,11],[2,7,5,10,9],[7,7,10,10,15]].forEach(([a,b,c,d,h]) => {
+          s += box(a, b, c, d, 0.6, h, g);
+          s += box(a+0.6, b+0.6, c-0.6, d-0.6, h, h+0.6, gl);
+        });
+      }
+      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="translate(40,${kind === "tower" ? 250 : 110})">${s}</g></svg>`;
+    }
+
+    function coverHTML(p) {
+      if (p.cover === "empty") return `<div class="cover placeholder">Not built yet</div>`;
+      const art = /\.(png|jpe?g|webp|gif|svg)$/i.test(p.cover)
+        ? `<img src="${esc(p.cover)}" alt="" />`
+        : isoSVG(p.cover, p.coverColor || "#222");
+      const label = p.coverTitle ? `<span class="title" style="color:${p.coverText || "#fff"}">${esc(p.coverTitle)}${p.coverSub ? `<span class="sub">${esc(p.coverSub)}</span>` : ""}</span>` : "";
+      const url = p.links && p.links[0] ? p.links[0].url : null;
+      return url
+        ? `<a class="cover" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open ${esc(p.title)}">${art}${label}</a>`
+        : `<div class="cover">${art}${label}</div>`;
+    }
+
+    document.getElementById("edu-list").innerHTML = education.map(e => `
+      <article class="edu-card">
+        <h3 class="display">${esc(e.title)}</h3>
+        <p>${esc(e.desc)}</p>
+        ${tagsHTML(e.tags)}
+        ${linksHTML(e.links)}
+      </article>`).join("");
+
+    document.getElementById("grid").innerHTML = experiments.map(p => `
+      <article class="item">
+        ${coverHTML(p)}
+        <h3 class="display">${esc(p.title)}${p.comingSoon ? ' <span class="badge">Coming soon</span>' : ""}</h3>
+        <p>${esc(p.desc)}${p.note ? ` <em>${esc(p.note)}</em>` : ""}</p>
+        ${tagsHTML(p.tags)}
+        ${p.comingSoon ? "" : linksHTML(p.links)}
+      </article>`).join("");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
