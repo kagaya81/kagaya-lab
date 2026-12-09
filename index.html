@@ -5,164 +5,570 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kagaya Lieu — kagaya lab</title>
   <meta name="description" content="Kagaya Lieu builds games, learning tools, 3D models and automation on the web." />
-  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="theme-color" content="#F5F0E1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black: #0A0A0A;
-      --paper: #FAFAF7;
-      --accent: #2F6BFF;      /* your colour: change this one value to re-theme */
-      --accent-dark: #1C4FD6;
-      --text: #1A1A1A;
-      --muted: #55575C;
-      --line: #D9D9D4;
+      --paper: #F5F0E1;
+      --paper-card: #FFFDF8;
+      --paper-band: #ECE5D2;
+      --ink: #252320;
+      --muted: #5A564E;
+      --sage: #5D7A52;
+      --sage-dark: #465E3D;
+      --terracotta: #C86D51;
+      --mustard: #E5B752;
+      --sky: #8EB8CE;
+      --border-fun: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      --card-fun: 16px 24px 18px 22px / 22px 16px 24px 18px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--paper); color: var(--text); font-family: "DM Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-    .display { font-family: "Archivo", "Arial Black", sans-serif; font-weight: 900; font-stretch: 125%; letter-spacing: -0.03em; line-height: 0.95; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-weight: 700; font-size: 15px; text-decoration: none;
-      padding: 10px 18px; border-radius: 8px; border: 2px solid var(--black);
-      background: var(--black); color: #fff; transition: transform .15s, box-shadow .15s;
+    body {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(37, 35, 32, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(37, 35, 32, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
     }
-    .btn.ghost { background: transparent; color: var(--black); }
-    .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--black); }
-    .btn.ghost:hover { box-shadow: 4px 4px 0 var(--black); }
-    .btn svg { width: 16px; height: 16px; }
+
+    a { color: inherit; }
+    :focus-visible { outline: 3px dashed var(--terracotta); outline-offset: 4px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; position: relative; }
+
+    .display {
+      font-family: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    /* Top Bar */
+    .nav-bar {
+      padding: 22px 0;
+      border-bottom: 2.5px dashed rgba(37, 35, 32, 0.22);
+      background: rgba(245, 240, 225, 0.92);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-bar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 27px;
+      text-decoration: none;
+      color: var(--sage);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: relative;
+      padding: 4px 2px;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; width: 100%; height: 3px;
+      background: var(--mustard);
+      border-radius: 99px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease-out;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* Sketch Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 15.5px;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: var(--border-fun);
+      border: 2.5px solid var(--ink);
+      background: var(--sage);
+      color: #fff;
+      box-shadow: 3.5px 4px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      cursor: pointer;
+    }
+    .btn.ghost { background: var(--paper-card); color: var(--ink); }
+    .btn.pill-nav { background: var(--paper-card); color: var(--ink); padding: 7px 18px; font-size: 14px; }
+    .btn:hover {
+      transform: translate(-2px, -2px) rotate(-0.6deg);
+      box-shadow: 5.5px 6px 0 var(--ink);
+      background: var(--sage-dark);
+    }
+    .btn.ghost:hover, .btn.pill-nav:hover { background: var(--mustard); }
+    .btn:active {
+      transform: translate(1px, 2px);
+      box-shadow: 1.5px 2px 0 var(--ink);
+    }
+    .btn svg { width: 17px; height: 17px; }
 
     /* Hero */
-    .hero { background: var(--black); color: #fff; overflow: hidden; }
-    .hero .wrap { min-height: 100vh; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 40px; padding-top: 64px; padding-bottom: 64px; }
-    .wordmark { font-size: clamp(76px, 13vw, 176px); color: var(--paper); }
-    .hero p { font-size: clamp(20px, 2.1vw, 27px); line-height: 1.3; max-width: 17em; margin-top: 28px; }
-    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .hero .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 5px 5px 0 var(--accent-dark); }
-    .hero .btn.primary:hover { box-shadow: 7px 7px 0 var(--accent-dark); }
-    .hero .btn.ghost { color: #fff; border-color: #fff; }
-    .hero .btn.ghost:hover { box-shadow: 4px 4px 0 #fff; }
-    .status { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 15px; color: #C9C9C9; }
-    .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #3BD16F; }
-    .portrait { justify-self: end; position: relative; width: min(100%, 440px); aspect-ratio: 1; }
-    .portrait::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); transform: translate(-22px, 22px); }
-    .portrait .face {
-      position: absolute; inset: 0; border-radius: 50%; background: #fff; border: 6px solid var(--black);
-      display: grid; place-items: center; overflow: hidden;
+    .hero {
+      padding: 54px 0 76px;
+      position: relative;
+      overflow: hidden;
     }
-    .portrait img { width: 100%; height: 100%; object-fit: cover; }
-    .portrait .initials { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; font-size: clamp(80px, 12vw, 150px); color: var(--black); letter-spacing: -0.04em; }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      align-items: center;
+      gap: 36px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: clamp(54px, 7vw, 86px);
+      color: var(--ink);
+      text-shadow: 3px 3px 0 rgba(229, 183, 82, 0.5);
+    }
+    .gamepad-doodle {
+      width: 68px;
+      height: 50px;
+      transform: rotate(-10deg);
+      flex-shrink: 0;
+    }
+    .hero p {
+      font-size: clamp(18px, 1.7vw, 20.5px);
+      color: var(--muted);
+      max-width: 24em;
+      margin-top: 16px;
+      font-weight: 500;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .hero-extras {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 15px;
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--border-fun);
+      box-shadow: 2.5px 3px 0 var(--ink);
+      font-family: "Patrick Hand", cursive;
+      font-size: 18px;
+    }
+    .status-badge::before {
+      content: "";
+      width: 10px; height: 10px;
+      background: #4CAF50;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+    }
+    .plant-doodle {
+      width: 44px;
+      height: 54px;
+    }
 
-    /* Education band */
-    .edu { background: var(--accent); color: #fff; padding: 120px 0 130px; }
-    .edu h2 { font-size: clamp(48px, 7vw, 92px); }
-    .edu .lede { font-size: 19px; max-width: 34em; margin-top: 16px; }
-    .edu .item p { color: #E4ECFF; }
-    .edu .tags li { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
-    .edu .btn { background: var(--black); border-color: var(--black); }
-    .edu .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
-    .edu .btn.ghost:hover { box-shadow: 4px 4px 0 var(--black); }
-    .kicker { display: block; font-family: "DM Sans", sans-serif; font-stretch: 100%; letter-spacing: 0; font-size: 15px; font-weight: 700; margin-bottom: 6px; opacity: .85; width: 100%; }
+    /* Hero Generated Illustration */
+    .hero-scene {
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: 560px;
+    }
+    .hero-scene img.workspace-art {
+      width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+    .photo-doodle-frame {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      width: 82px;
+      height: 82px;
+      background: var(--mustard);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3.5px 3.5px 0 var(--ink);
+      border-radius: 50%;
+      transform: rotate(-7deg);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .photo-doodle-frame span {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: var(--ink);
+    }
+    .photo-doodle-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-    /* Tags */
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; list-style: none; }
+    /* Section Head */
+    .sec-head { margin-bottom: 44px; }
+    .sec-num {
+      font-family: "Fredoka", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.04em;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .sec-head h2 {
+      font-size: clamp(36px, 5vw, 52px);
+      color: var(--ink);
+    }
+    .sec-head p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 38em;
+      margin-top: 8px;
+    }
+
+    /* Bands */
+    .edu {
+      background: rgba(236, 229, 210, 0.55);
+      padding: 88px 0 104px;
+      border-top: 2.5px dashed rgba(37, 35, 32, 0.22);
+      border-bottom: 2.5px dashed rgba(37, 35, 32, 0.22);
+    }
+    .lab { padding: 88px 0 104px; }
+    .tools-band {
+      background: rgba(236, 229, 210, 0.55);
+      padding: 88px 0 104px;
+      border-top: 2.5px dashed rgba(37, 35, 32, 0.22);
+    }
+
+    /* Project Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
+      gap: 44px 36px;
+      margin-top: 44px;
+    }
+    .item {
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--card-fun);
+      box-shadow: 5px 6px 0 var(--ink);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .item:hover {
+      transform: translate(-2px, -3px) rotate(-0.3deg);
+      box-shadow: 7px 9px 0 var(--ink);
+    }
+
+    .cover-art-container {
+      aspect-ratio: 16 / 10;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: block;
+      text-decoration: none;
+    }
+    .cover-art-container svg, .cover-art-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-text {
+      position: absolute;
+      left: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 54%;
+    }
+    .cover-text h4 {
+      font-size: clamp(21px, 2.2vw, 27px);
+      font-family: "Fredoka", sans-serif;
+      line-height: 1.05;
+    }
+    .cover-text p {
+      font-family: "Patrick Hand", cursive;
+      font-size: 16.5px;
+      margin-top: 6px;
+      line-height: 1.2;
+    }
+
+    .kicker-group {
+      font-family: "Patrick Hand", cursive;
+      font-size: 18px;
+      color: var(--sage-dark);
+      margin-bottom: 2px;
+      display: block;
+    }
+    .item h3 {
+      font-size: 25px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .item p.desc {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .item em.note {
+      display: block;
+      margin-top: 8px;
+      font-family: "Patrick Hand", cursive;
+      font-style: normal;
+      color: var(--terracotta);
+      font-size: 17px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      list-style: none;
+      margin-bottom: 20px;
+    }
     .tags:last-child { margin-bottom: 0; }
-    .tags li { font-size: 13.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; background: #fff; }
-
-    /* Experiments */
-    .lab { padding: 120px 0 130px; }
-    .lab h2 { font-size: clamp(48px, 7vw, 92px); }
-    .lab .lede { margin-top: 16px; font-size: 19px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 48px; margin-top: 64px; }
-    .cover {
-      aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; position: relative;
-      box-shadow: 10px 10px 0 var(--black); display: block; text-decoration: none;
+    .tags li {
+      font-family: "Patrick Hand", cursive;
+      font-size: 16px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 99px;
+      padding: 1px 11px;
     }
-    .cover svg, .cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .cover .title {
-      position: absolute; left: 7%; top: 50%; transform: translateY(-50%);
-      font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; letter-spacing: -0.03em;
-      font-size: clamp(28px, 3.6vw, 46px); line-height: 0.95; max-width: 52%;
-    }
-    .cover .sub { display: block; font-family: "DM Sans", sans-serif; font-weight: 500; font-stretch: 100%; letter-spacing: 0; font-size: 14px; line-height: 1.4; margin-top: 14px; }
-    .item h3 { font-size: clamp(26px, 2.7vw, 34px); line-height: 1.05; margin-top: 30px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .item p { color: var(--muted); margin-top: 10px; max-width: 34em; }
-    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .cover.placeholder { box-shadow: none; border: 2px dashed #A8A8A2; display: grid; place-items: center; color: var(--muted); }
-    .badge { font-family: "DM Sans", sans-serif; font-stretch: 100%; letter-spacing: 0; font-size: 13px; font-weight: 700; border: 2px solid var(--black); border-radius: 999px; padding: 1px 10px; }
 
-    /* Tools */
-    .tools { background: var(--black); color: #fff; padding: 112px 0 120px; }
-    .tools h2 { font-size: clamp(44px, 6vw, 80px); }
-    .tools .lede { margin-top: 16px; font-size: 19px; color: #C9C9C9; max-width: 34em; }
-    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
-    .tool { border-top: 4px solid var(--accent); padding-top: 22px; }
-    .tool h3 { font-size: 26px; line-height: 1.05; }
-    .tool p { color: #C9C9C9; margin-top: 12px; }
-    .tool .tags li { background: transparent; color: #C9C9C9; border-color: #3A3A3A; }
-    .tools + footer { border-top: 1px solid #262626; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .card-actions .btn {
+      padding: 8px 16px;
+      font-size: 14.5px;
+    }
+
+    .sticker-note {
+      position: absolute;
+      top: -12px; right: 14px;
+      background: var(--mustard);
+      border: 2px solid var(--ink);
+      transform: rotate(4deg);
+      padding: 2px 11px;
+      font-family: "Patrick Hand", cursive;
+      font-size: 16px;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .doodle-arrow-note {
+      position: absolute;
+      bottom: -26px;
+      right: 16px;
+      font-family: "Patrick Hand", cursive;
+      font-size: 18px;
+      color: var(--ink);
+      transform: rotate(-2deg);
+      pointer-events: none;
+    }
+
+    /* Tools List */
+    .tool-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 30px;
+    }
+    .tool-card {
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--card-fun);
+      padding: 24px;
+      box-shadow: 4.5px 5px 0 var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .tool-card::after {
+      content: "";
+      position: absolute;
+      top: -11px; left: 24px;
+      width: 68px; height: 18px;
+      background: rgba(229, 183, 82, 0.8);
+      border: 1.5px solid rgba(37, 35, 32, 0.45);
+      transform: rotate(-2deg);
+    }
+    .tool-card h3 { font-size: 22px; margin-bottom: 10px; }
+    .tool-card p { font-size: 15.5px; color: var(--muted); margin-bottom: 18px; flex-grow: 1; }
 
     /* Footer */
-    footer { background: var(--black); color: #C9C9C9; padding: 40px 0; }
-    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-    footer .mark { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; color: #fff; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
-    footer .right { display: flex; align-items: center; gap: 22px; font-size: 14px; }
-    footer .right a { color: #fff; display: flex; }
-    footer svg { width: 22px; height: 22px; }
-
-    @media (max-width: 860px) {
-      .hero .wrap { grid-template-columns: 1fr; min-height: auto; padding-top: 56px; }
-      .portrait { justify-self: start; width: 62%; order: -1; margin-left: 22px; }
-      .grid { grid-template-columns: 1fr; }
-      .edu { padding: 88px 0 96px; }
-      .lab { padding: 88px 0 96px; }
-      .tools { padding: 80px 0 88px; }
-      .tool-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
-      .grid { gap: 64px; margin-top: 44px; }
-      .cover { box-shadow: 7px 7px 0 var(--black); }
-      .cover .sub { display: none; }
+    footer {
+      background: var(--paper);
+      border-top: 2.5px solid var(--ink);
+      padding: 36px 0;
     }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-family: "Fredoka", sans-serif;
+      font-size: 24px;
+      text-decoration: none;
+      color: var(--sage);
+    }
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: "Patrick Hand", cursive;
+      font-size: 19px;
+    }
+    .footer-right a {
+      display: inline-flex;
+      padding: 7px;
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.14s, background 0.14s;
+    }
+    .footer-right a:hover {
+      background: var(--mustard);
+      transform: translate(-1px, -1px);
+    }
+    .footer-right svg { width: 20px; height: 20px; }
+
+    @media (max-width: 880px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
+      .nav-links { display: none; }
+      .hero-scene { max-width: 440px; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav class="nav-bar">
+    <div class="wrap">
+      <a class="logo display" href="#">kagaya lab</a>
+      <div class="nav-links">
+        <a href="#education">Education Lab</a>
+        <a href="#lab">Lab Experiments</a>
+        <a href="#tools">Tools &amp; Automation</a>
+      </div>
+      <a class="btn pill-nav" href="https://github.com/kagaya81" target="_blank" rel="noopener">GET IN TOUCH</a>
+    </div>
+  </nav>
+
   <!-- ===================== HERO ===================== -->
-  <section class="hero">
+  <header class="hero">
     <div class="wrap">
       <div>
-        <h1 class="display wordmark">kagaya<br />lab</h1>
-        <p>Kagaya Lieu builds games, learning tools and 3D models on the web.</p>
-        <div class="actions">
-          <a class="btn primary" href="#lab">See the projects</a>
+        <div class="title-row">
+          <h1 class="display wordmark">kagaya lab</h1>
+          <!-- Hand-drawn Gamepad Doodle -->
+          <svg class="gamepad-doodle" viewBox="0 0 90 64" fill="none" stroke="#252320" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 18c-8 0-14 10-15 22-1 9 4 14 10 12 5-2 8-8 14-8h28c6 0 9 6 14 8 6 2 11-3 10-12-1-12-7-22-15-22H22Z" fill="#FFFDF8"/>
+            <path d="M24 27v10M19 32h10"/>
+            <circle cx="63" cy="29" r="2.2" fill="#C86D51"/>
+            <circle cx="69" cy="34" r="2.2" fill="#5D7A52"/>
+            <circle cx="57" cy="34" r="2.2" fill="#E5B752"/>
+            <path d="M45 18c0-6 5-9 10-9" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <p>Building games, learning tools, and 3D models on the web.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#education">Explore Projects</a>
           <a class="btn ghost" href="https://github.com/kagaya81" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
             GitHub
           </a>
         </div>
-        <div class="status">Open to collaborations</div>
+        <div class="hero-extras">
+          <!-- Potted plant doodle -->
+          <svg class="plant-doodle" viewBox="0 0 56 68" fill="none" stroke="#252320" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 38h28l-4 24H18l-4-24Z" fill="#C86D51"/>
+            <path d="M12 34h32v5H12v-5Z" fill="#D97B5E"/>
+            <path d="M28 34c-3-14-15-20-21-16 5 8 13 11 21 16Z" fill="#5D7A52"/>
+            <path d="M28 34c3-16 16-22 22-17-5 8-13 12-22 17Z" fill="#769968"/>
+            <path d="M28 34c0-18-2-27 3-30 4 7 2 18-3 30Z" fill="#5D7A52"/>
+          </svg>
+          <div class="status-badge">Open to collaborations</div>
+        </div>
       </div>
 
-      <!-- To use your own picture: put photo.jpg next to index.html and
-           replace the <span class="initials"> line with: <img src="photo.jpg" alt="Kagaya Lieu" /> -->
-      <div class="portrait" aria-hidden="true">
-        <div class="face"><span class="initials">KL</span></div>
+      <!-- Local Generated Workspace Illustration -->
+      <div class="hero-scene">
+        <img class="workspace-art" src="hero-workspace.jpg" alt="Hand-drawn illustration of Kagaya coding at a desk with dual monitors, a cat, and plants" />
+        <div class="photo-doodle-frame" title="Kagaya Lieu">
+          <!-- To use your own picture: put photo.jpg next to index.html and replace <span>KL</span> with <img src="photo.jpg" alt="Kagaya Lieu" /> -->
+          <span>KL</span>
+        </div>
       </div>
     </div>
-  </section>
+  </header>
 
   <!-- ===================== EDUCATION ===================== -->
   <section class="edu" id="education">
     <div class="wrap">
-      <h2 class="display">Education lab</h2>
-      <p class="lede">Practice and games for learning, built the same way as everything else here: small, fun, and always improving.</p>
+      <div class="sec-head">
+        <span class="sec-num">01 / EDUCATION LAB</span>
+        <h2 class="display">Education lab</h2>
+        <p>Practice and games for learning, built the same way as everything else here: small, fun, and always improving.</p>
+      </div>
       <div class="grid" id="edu-grid"></div>
     </div>
   </section>
@@ -170,30 +576,36 @@
   <!-- ===================== EXPERIMENTS ===================== -->
   <section class="lab" id="lab">
     <div class="wrap">
-      <h2 class="display">Lab experiments</h2>
-      <p class="lede">Small things I build, ship and learn from.</p>
+      <div class="sec-head">
+        <span class="sec-num">02 / LAB EXPERIMENTS</span>
+        <h2 class="display">Lab experiments</h2>
+        <p>Small things I build, ship and learn from.</p>
+      </div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
   <!-- ===================== TOOLS ===================== -->
-  <section class="tools" id="tools">
+  <section class="tools-band" id="tools">
     <div class="wrap">
-      <h2 class="display">Tools &amp; automation</h2>
-      <p class="lede">Things I build to save time at work. They aren't public, so here's what each one does.</p>
-      <div class="tool-grid" id="tool-grid"></div>
+      <div class="sec-head">
+        <span class="sec-num">03 / WORKFLOW CRAFT</span>
+        <h2 class="display">Tools &amp; automation</h2>
+        <p>Things I build to save time at work. They aren't public, so here's what each one does.</p>
+      </div>
+      <div class="tool-list" id="tool-grid"></div>
     </div>
   </section>
 
   <!-- ===================== FOOTER ===================== -->
   <footer>
     <div class="wrap">
-      <a class="mark" href="#">kagaya lab</a>
-      <div class="right">
+      <a class="footer-logo display" href="#">kagaya lab</a>
+      <div class="footer-right">
         <a href="https://github.com/kagaya81" target="_blank" rel="noopener" aria-label="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
         </a>
-        <span>© <span id="year"></span> Kagaya Lieu</span>
+        <span>&copy; <span id="year"></span> Kagaya Lieu</span>
       </div>
     </div>
   </footer>
@@ -205,15 +617,15 @@
     //  icon:  "open", "source" or "download"
     // ============================================================
 
-    // Cards in the blue "Education lab" band (same fields as Lab experiments).
-    //  group: the sub-category shown above the card's title
     const education = [
       {
         group: "Primary school practice",
         title: "P4 Quest",
         coverTitle: "P4 Quest",
         coverSub: "Answer, score, level up",
-        cover: "maths", coverColor: "#FFF1C2", coverText: "#0A0A0A",
+        cover: "maths", coverColor: "#FFF1C2", coverText: "#252320",
+        badge: "Playable!",
+        arrowNote: "↖ interactive!",
         desc: "Practice for Primary 4 in four subjects, played as a quest. Answer questions to earn points and keep going.",
         tags: ["education", "primary 4", "4 subjects"],
         links: [
@@ -226,7 +638,9 @@
         title: "Digital Twin Cities",
         coverTitle: "Digital Twin Cities",
         coverSub: "Build. Research. Outscore.",
-        cover: "city", coverColor: "#0E1B3D", coverText: "#FFFFFF",
+        cover: "city", coverColor: "#1B2E4B", coverText: "#FFFDF8",
+        badge: "Strategy",
+        arrowNote: "↖ playable!",
         desc: "A city-building strategy game. Grow your city, research upgrades and outscore other players.",
         tags: ["game", "strategy", "city building"],
         links: [{ label: "Play", url: "https://digital-twin-cities.onrender.com/", icon: "open" }],
@@ -237,23 +651,20 @@
         title: "SCORM courses with interactive 3D",
         coverTitle: "Interactive 3D lessons",
         coverSub: "SCORM, for any LMS",
-        cover: "scorm", coverColor: "#E5E0FF", coverText: "#0A0A0A",
+        cover: "scorm", coverColor: "#E5E0FF", coverText: "#252320",
+        arrowNote: "↖ web-built!",
         desc: "Online course packages that run in any learning platform (LMS), with 3D models learners can rotate, zoom and explore instead of just reading about them.",
         tags: ["scorm", "lms", "3d", "e-learning"]
       }
     ];
 
-    // Cards in the "Lab experiments" grid
-    //  cover: "city", "tower", "home", "maths", "scorm", "empty",
-    //         or an image file name like "my-game.png"
-    //  coverColor: background colour behind the drawn cover
-    //  comingSoon: true shows a "Coming soon" badge and no buttons
     const experiments = [
       {
         title: "Aurelle of Tampines 3D",
         coverTitle: "Aurelle of Tampines",
         coverSub: "An unofficial 3D model",
-        cover: "tower", coverColor: "#BFEBD7", coverText: "#0A0A0A",
+        cover: "tower", coverColor: "#BFEBD7", coverText: "#252320",
+        arrowNote: "↖ rotate in 3D!",
         desc: "An unofficial 3D model of the Aurelle of Tampines development that you can turn and explore in the browser.",
         tags: ["3d", "architecture", "claude artifact"],
         links: [{ label: "Open", url: "https://claude.ai/artifact/GawpWjVLtEb3YVBzt1YWVP", icon: "open" }]
@@ -262,14 +673,14 @@
         title: "HDB Home Twin",
         coverTitle: "HDB Home Twin",
         coverSub: "Smart home, in 3D",
-        cover: "home", coverColor: "#FFE7B8", coverText: "#0A0A0A",
+        cover: "home", coverColor: "#FFE7B8", coverText: "#252320",
+        arrowNote: "↖ web-built!",
         desc: "A 3D model of my HDB flat that connects to Home Assistant, so I can see and control the smart devices at home from the model.",
         tags: ["home automation", "home assistant", "3d", "claude artifact"],
         links: [{ label: "Open", url: "https://claude.ai/artifact/VYUExkgD71NCnZYsF6Z5M1", icon: "open" }]
-      },
+      }
     ];
 
-    // Items in the "Tools & automation" section (no links needed)
     const tools = [
       {
         title: "WhatsApp Bulk Sender",
@@ -288,35 +699,34 @@
       }
     ];
 
-    // ---------------- No need to edit below ----------------
+    // ---------------- Drawing and Layout Engine ----------------
     const ICONS = {
       open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
       download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
       source: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>'
     };
+
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const tagsHTML = t => t && t.length ? `<ul class="tags">${t.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
-    const linksHTML = links => !links ? "" : `<div class="actions-row">${links.map((l, i) =>
+    const linksHTML = links => !links ? "" : `<div class="card-actions">${links.map((l, i) =>
       `<a class="btn${i ? " ghost" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.icon] || ""}${esc(l.label)}</a>`).join("")}</div>`;
 
-    // isometric drawing helpers for the covers
     function isoSVG(kind, bg) {
       const U = 22, OX = 560, OY = 120;
       const P = (x, y, z = 0) => [OX + (x - y) * U * 0.866, OY + (x + y) * U * 0.5 - z * U].join(",");
       const box = (x0, y0, x1, y1, z0, z1, c) => {
-        let s = `<polygon points="${P(x0,y1,z0)} ${P(x1,y1,z0)} ${P(x1,y1,z1)} ${P(x0,y1,z1)}" fill="${c[1]}"/>`
-              + `<polygon points="${P(x1,y0,z0)} ${P(x1,y1,z0)} ${P(x1,y1,z1)} ${P(x1,y0,z1)}" fill="${c[2]}"/>`
-              + `<polygon points="${P(x0,y0,z1)} ${P(x1,y0,z1)} ${P(x1,y1,z1)} ${P(x0,y1,z1)}" fill="${c[0]}"/>`;
+        let s = `<polygon points="${P(x0,y1,z0)} ${P(x1,y1,z0)} ${P(x1,y1,z1)} ${P(x0,y1,z1)}" fill="${c[1]}" stroke="#252320" stroke-width="1.6"/>`
+              + `<polygon points="${P(x1,y0,z0)} ${P(x1,y1,z0)} ${P(x1,y1,z1)} ${P(x1,y0,z1)}" fill="${c[2]}" stroke="#252320" stroke-width="1.6"/>`
+              + `<polygon points="${P(x0,y0,z1)} ${P(x1,y0,z1)} ${P(x1,y1,z1)} ${P(x0,y1,z1)}" fill="${c[0]}" stroke="#252320" stroke-width="1.6"/>`;
         for (let z = z0 + 0.7; z < z1 - 0.2; z += 0.7)
-          s += `<polyline points="${P(x0,y1,z)} ${P(x1,y1,z)} ${P(x1,y0,z)}" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.2"/>`;
+          s += `<polyline points="${P(x0,y1,z)} ${P(x1,y1,z)} ${P(x1,y0,z)}" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1.4"/>`;
         return s;
       };
       let s = "";
       if (kind === "city") {
         const pal = [["#9CCBF0","#6AA6DB","#4682BC"],["#F7CD52","#E3AD2C","#C38F16"],["#F6B9C4","#E58C9D","#C4677A"],["#A4E0C4","#6FC4A2","#479F7F"]];
-        // stars
-        for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 137) % 800}" cy="${(i * 71) % 200}" r="${i % 3 ? 1 : 1.8}" fill="#fff" opacity=".5"/>`;
-        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#22325E"/>`;
+        for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 137) % 800}" cy="${(i * 71) % 200}" r="${i % 3 ? 1.5 : 2.5}" fill="#fff" opacity=".7"/>`;
+        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#22325E" stroke="#252320" stroke-width="1.6"/>`;
         const blocks = [];
         for (let gx = 0; gx < 4; gx++) for (let gy = 0; gy < 4; gy++) {
           const h = 1.5 + ((gx * 7 + gy * 13) % 6) * 0.9;
@@ -325,7 +735,7 @@
         blocks.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1])).forEach(b => s += box(...b));
       } else if (kind === "tower") {
         const g = ["#FFFFFF","#E4E9EC","#C7D0D6"], gl = ["#7FD3B1","#53B892","#3A9877"];
-        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#9FDBC1"/>`;
+        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#9FDBC1" stroke="#252320" stroke-width="1.6"/>`;
         s += box(1, 1, 11, 11, 0, 0.6, ["#E9F2EE","#CFDDD7","#B4C6BE"]);
         [[2,2,5,5,13],[7,2,10,5,11],[2,7,5,10,9],[7,7,10,10,15]].forEach(([a,b,c,d,h]) => {
           s += box(a, b, c, d, 0.6, h, g);
@@ -333,17 +743,15 @@
         });
       } else if (kind === "maths") {
         const cols = [["#F6B9C4","#E58C9D","#C4677A"],["#9CCBF0","#6AA6DB","#4682BC"],["#A4E0C4","#6FC4A2","#479F7F"],["#F7CD52","#E3AD2C","#C38F16"]];
-        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#F2DD95"/>`;
-        // a staircase of number blocks, one column per step
+        s += `<polygon points="${P(0,0)} ${P(12,0)} ${P(12,12)} ${P(0,12)}" fill="#F2DD95" stroke="#252320" stroke-width="1.6"/>`;
         [1,2,3,4].forEach((h, i) => {
           for (let z = 0; z < h * 1.6; z += 1.6) s += box(1 + i * 2.6, 4, 3.2 + i * 2.6, 6.2, z, z + 1.5, cols[i]);
         });
         s += box(10.6, 3.4, 11.4, 4.2, 6.4, 9.6, ["#14233A","#14233A","#0A0A0A"]);
         s += `<polygon points="${P(11.4,3.8,9.6)} ${P(11.4,6.6,8.9)} ${P(11.4,3.8,8.2)}" fill="#E5484D"/>`;
         [["+",470,-70],["−",580,-125],["×",680,-60],["÷",560,-5]].forEach(([t,x,y]) =>
-          s += `<text x="${x}" y="${y}" font-family="Archivo, sans-serif" font-weight="900" font-size="54" fill="#14233A" opacity=".85">${t}</text>`);
+          s += `<text x="${x}" y="${y}" font-family="Fredoka, sans-serif" font-weight="700" font-size="52" fill="#14233A" opacity=".85">${t}</text>`);
       } else if (kind === "scorm") {
-        // a tablet with a 3D building model and an orbit ring showing it can rotate
         s += box(0.5, 1, 11.5, 9, 0, 0.5, ["#2B2B35","#1D1D25","#121218"]);
         s += box(1.1, 1.6, 10.9, 8.4, 0.5, 0.55, ["#FFFFFF","#EEE","#DDD"]);
         const g = ["#FFFFFF","#E4E9EC","#C7D0D6"], acc = ["#B7A8FF","#9583F0","#7663D6"];
@@ -354,7 +762,6 @@
         s += `<ellipse cx="${cx}" cy="${cy}" rx="190" ry="58" fill="none" stroke="#14233A" stroke-width="5" stroke-dasharray="14 10"/>`;
         s += `<polygon points="${cx + 182},${cy - 14} ${cx + 206},${cy + 6} ${cx + 176},${cy + 14}" fill="#14233A"/>`;
       } else if (kind === "home") {
-        // a cut-away room: floor, two walls, sofa, table, lamp and a glowing light
         s += box(0, 0, 10, 10, -0.5, 0, ["#E9DCC4","#D6C5A6","#BFAA86"]);
         s += box(0, 0, 10, 0.4, 0, 5, ["#FFFFFF","#F2EEE6","#E0D9CC"]);
         s += box(0, 0, 0.4, 10, 0, 5, ["#FFFFFF","#F7F3EC","#E0D9CC"]);
@@ -371,30 +778,34 @@
     }
 
     function coverHTML(p) {
-      if (p.cover === "empty") return `<div class="cover placeholder">Not built yet</div>`;
+      if (p.cover === "empty") return `<div class="cover-art-container placeholder">Not built yet</div>`;
       const art = /\.(png|jpe?g|webp|gif|svg)$/i.test(p.cover)
         ? `<img src="${esc(p.cover)}" alt="" />`
         : isoSVG(p.cover, p.coverColor || "#222");
-      const label = p.coverTitle ? `<span class="title" style="color:${p.coverText || "#fff"}">${esc(p.coverTitle)}${p.coverSub ? `<span class="sub">${esc(p.coverSub)}</span>` : ""}</span>` : "";
+      const label = p.coverTitle ? `<div class="cover-text"><h4 style="color:${p.coverText || "#fff"}">${esc(p.coverTitle)}</h4>${p.coverSub ? `<p style="color:${p.coverText || "#fff"}">${esc(p.coverSub)}</p>` : ""}</div>` : "";
       const url = p.links && p.links[0] ? p.links[0].url : null;
       return url
-        ? `<a class="cover" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open ${esc(p.title)}">${art}${label}</a>`
-        : `<div class="cover">${art}${label}</div>`;
+        ? `<a class="cover-art-container" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open ${esc(p.title)}">${art}${label}</a>`
+        : `<div class="cover-art-container">${art}${label}</div>`;
     }
 
     const itemHTML = p => `
       <article class="item">
+        ${p.badge ? `<span class="sticker-note">${esc(p.badge)}</span>` : ""}
         ${coverHTML(p)}
-        <h3 class="display">${p.group ? `<span class="kicker">${esc(p.group)}</span>` : ""}${esc(p.title)}${p.comingSoon ? ' <span class="badge">Coming soon</span>' : ""}</h3>
-        <p>${esc(p.desc)}${p.note ? ` <em>${esc(p.note)}</em>` : ""}</p>
+        ${p.group ? `<span class="kicker-group">✎ ${esc(p.group)}</span>` : ""}
+        <h3 class="display">${esc(p.title)}${p.comingSoon ? ' <span class="badge">Coming soon</span>' : ""}</h3>
+        <p class="desc">${esc(p.desc)}${p.note ? ` <em class="note">${esc(p.note)}</em>` : ""}</p>
         ${tagsHTML(p.tags)}
         ${p.comingSoon ? "" : linksHTML(p.links)}
+        ${p.arrowNote ? `<span class="doodle-arrow-note" aria-hidden="true">${esc(p.arrowNote)}</span>` : ""}
       </article>`;
+
     document.getElementById("edu-grid").innerHTML = education.map(itemHTML).join("");
     document.getElementById("grid").innerHTML = experiments.map(itemHTML).join("");
 
     document.getElementById("tool-grid").innerHTML = tools.map(t => `
-      <article class="tool">
+      <article class="tool-card">
         <h3 class="display">${esc(t.title)}</h3>
         <p>${esc(t.desc)}</p>
         ${tagsHTML(t.tags)}
