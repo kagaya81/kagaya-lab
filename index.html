@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — kagaya lab</title>
-  <meta name="description" content="Your Name builds games, learning tools and 3D models on the web." />
+  <title>Kagaya Lieu — kagaya lab</title>
+  <meta name="description" content="Kagaya Lieu builds games, learning tools and 3D models on the web." />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,9 +65,11 @@
     .edu .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
     .edu h2 { font-size: clamp(48px, 6.5vw, 84px); }
     .edu .lede { font-size: 19px; max-width: 26em; margin-top: 22px; }
-    .edu-list { display: grid; gap: 28px; }
+    .edu-list { display: grid; gap: 52px; }
+    .edu-group { display: grid; gap: 28px; }
+    .edu-group-title { font-size: 21px; font-weight: 700; color: #fff; padding-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,.45); }
     .edu-card { background: var(--paper); color: var(--text); border-radius: 16px; padding: 36px; box-shadow: 12px 12px 0 var(--black); }
-    .edu-card h3 { font-size: clamp(26px, 2.7vw, 34px); line-height: 1.02; }
+    .edu-card h4 { font-size: clamp(26px, 2.7vw, 34px); line-height: 1.02; }
     .edu-card p { color: var(--muted); margin-top: 14px; }
 
     /* Tags */
@@ -125,7 +127,7 @@
     <div class="wrap">
       <div>
         <h1 class="display wordmark">kagaya<br />lab</h1>
-        <p>Your Name builds games, learning tools and 3D models on the web.</p>
+        <p>Kagaya Lieu builds games, learning tools and 3D models on the web.</p>
         <div class="actions">
           <a class="btn primary" href="#lab">See the projects</a>
           <a class="btn ghost" href="https://github.com/kagaya81" target="_blank" rel="noopener">
@@ -137,9 +139,9 @@
       </div>
 
       <!-- To use your own picture: put photo.jpg next to index.html and
-           replace the <span class="initials"> line with: <img src="photo.jpg" alt="Your Name" /> -->
+           replace the <span class="initials"> line with: <img src="photo.jpg" alt="Kagaya Lieu" /> -->
       <div class="portrait" aria-hidden="true">
-        <div class="face"><span class="initials">YN</span></div>
+        <div class="face"><span class="initials">KL</span></div>
       </div>
     </div>
   </section>
@@ -149,7 +151,7 @@
     <div class="wrap">
       <div>
         <h2 class="display">Education<br />lab</h2>
-        <p class="lede">Practice for primary school, built the same way as the games: small, fun, and always improving.</p>
+        <p class="lede">Practice and games for learning, built the same way as everything else here: small, fun, and always improving.</p>
       </div>
       <div class="edu-list" id="edu-list"></div>
     </div>
@@ -172,7 +174,7 @@
         <a href="https://github.com/kagaya81" target="_blank" rel="noopener" aria-label="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
         </a>
-        <span>© <span id="year"></span> Your Name</span>
+        <span>© <span id="year"></span> Kagaya Lieu</span>
       </div>
     </div>
   </footer>
@@ -184,9 +186,12 @@
     //  icon:  "open", "source" or "download"
     // ============================================================
 
-    // Cards in the blue "Education lab" band
+    // Cards in the blue "Education lab" band.
+    //  group: the sub-heading the card sits under. Cards with the same
+    //  group are shown together, in the order the groups first appear.
     const education = [
       {
+        group: "Primary school practice",
         title: "P4 Maths Quest",
         desc: "Maths practice for Primary 4, played as a quest. Answer questions to earn points and keep going.",
         tags: ["education", "primary 4", "maths"],
@@ -194,6 +199,14 @@
           { label: "Start practising", url: "https://kagaya81.github.io/P4-Maths-Quest/", icon: "open" },
           { label: "Source", url: "https://github.com/kagaya81/P4-Maths-Quest", icon: "source" }
         ]
+      },
+      {
+        group: "Game-based learning",
+        title: "Digital Twin Cities",
+        desc: "A city-building strategy game. Grow your city, research upgrades and outscore other players.",
+        tags: ["game", "strategy", "city building"],
+        links: [{ label: "Play", url: "https://digital-twin-cities.onrender.com/", icon: "open" }],
+        note: "Runs on free hosting, so the first load can take up to a minute."
       }
     ];
 
@@ -202,16 +215,6 @@
     //  coverColor: background colour behind the drawn cover
     //  comingSoon: true shows a "Coming soon" badge and no buttons
     const experiments = [
-      {
-        title: "Digital Twin Cities",
-        coverTitle: "Digital Twin Cities",
-        coverSub: "Build. Research. Outscore.",
-        cover: "city", coverColor: "#0E1B3D", coverText: "#FFFFFF",
-        desc: "A city-building strategy game. Grow your city, research upgrades and outscore other players.",
-        tags: ["game", "strategy", "city building"],
-        links: [{ label: "Open", url: "https://digital-twin-cities.onrender.com/", icon: "open" }],
-        note: "Runs on free hosting, so the first load can take up to a minute."
-      },
       {
         title: "Aurelle of Tampines 3D",
         coverTitle: "Aurelle of Tampines",
@@ -289,13 +292,18 @@
         : `<div class="cover">${art}${label}</div>`;
     }
 
-    document.getElementById("edu-list").innerHTML = education.map(e => `
-      <article class="edu-card">
-        <h3 class="display">${esc(e.title)}</h3>
-        <p>${esc(e.desc)}</p>
-        ${tagsHTML(e.tags)}
-        ${linksHTML(e.links)}
-      </article>`).join("");
+    const groups = [...new Set(education.map(e => e.group || ""))];
+    document.getElementById("edu-list").innerHTML = groups.map(g => `
+      <div class="edu-group">
+        ${g ? `<h3 class="edu-group-title">${esc(g)}</h3>` : ""}
+        ${education.filter(e => (e.group || "") === g).map(e => `
+          <article class="edu-card">
+            <h4 class="display">${esc(e.title)}</h4>
+            <p>${esc(e.desc)}${e.note ? ` <em>${esc(e.note)}</em>` : ""}</p>
+            ${tagsHTML(e.tags)}
+            ${linksHTML(e.links)}
+          </article>`).join("")}
+      </div>`).join("");
 
     document.getElementById("grid").innerHTML = experiments.map(p => `
       <article class="item">
