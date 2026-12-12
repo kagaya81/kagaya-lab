@@ -1,7 +1,8 @@
 // Serves the site and keeps a visitor count.
 //   GET  /api/visits  -> { count }  (read only)
 //   POST /api/visits  -> { count }  (adds one, used on a browser's first visit)
-// Everything else is served from the static files (index.html, images).
+// On the workers.dev address, every other page forwards to kagaya-lab.pages.dev.
+// Anywhere else, everything is served from the static files (index.html, images).
 
 import { DurableObject } from "cloudflare:workers";
 
@@ -17,6 +18,8 @@ export class Counter extends DurableObject {
   }
 }
 
+const MAIN_SITE = "https://kagaya-lab.pages.dev";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -31,6 +34,11 @@ export default {
       return Response.json({ count }, {
         headers: { "cache-control": "no-store", "access-control-allow-origin": "*" }
       });
+    }
+
+    // Visitors to the old workers.dev address are sent to the main site.
+    if (url.hostname.endsWith(".workers.dev")) {
+      return Response.redirect(MAIN_SITE + url.pathname + url.search, 301);
     }
 
     return env.ASSETS.fetch(request);
