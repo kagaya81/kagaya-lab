@@ -1,15 +1,10 @@
 {
-  // Cloudflare settings for kagaya-lab. The name must match the Worker's name in Cloudflare.
+  // Cloudflare Pages settings for kagaya-lab.pages.dev.
+  // The website files live in the "public" folder; the visitor counter is in functions/api/visits.js.
   "name": "kagaya-lab",
-  "main": "worker.js",
+  "pages_build_output_dir": "./public",
   "compatibility_date": "2025-06-01",
-  "assets": {
-    "directory": ".",
-    "binding": "ASSETS",
-    "run_worker_first": true
-  },
-  "durable_objects": {
-    "bindings": [{ "name": "COUNTER", "class_name": "Counter" }]
-  },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+  "kv_namespaces": [
+    { "binding": "VISITS", "id": "ab159eccfd574af7b99e0dce6528d3da" }
+  ]
 }

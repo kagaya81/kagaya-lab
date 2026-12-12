@@ -878,8 +878,8 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // Visitor counter: each browser is counted once, on its first visit.
-    // The workers.dev copy of the site keeps the count; the pages.dev copy reads it from there.
-    const COUNTER_URL = "https://kagaya-lab.kagaya81.workers.dev/api/visits";
+    // The count is kept by functions/api/visits.js on Cloudflare Pages.
+    const COUNTER_URL = "/api/visits";
     // The count is kept by worker.js on Cloudflare; it stays hidden if that isn't reachable.
     (async () => {
       let seen = false;
