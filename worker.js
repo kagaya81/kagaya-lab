@@ -27,7 +27,10 @@ export default {
       }
       const counter = env.COUNTER.get(env.COUNTER.idFromName("site"));
       const count = await counter.hit(request.method === "POST");
-      return Response.json({ count }, { headers: { "cache-control": "no-store" } });
+      // Allow the pages.dev copy of the site (or any other address) to read the count too.
+      return Response.json({ count }, {
+        headers: { "cache-control": "no-store", "access-control-allow-origin": "*" }
+      });
     }
 
     return env.ASSETS.fetch(request);

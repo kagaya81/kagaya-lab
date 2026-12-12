@@ -878,12 +878,14 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // Visitor counter: each browser is counted once, on its first visit.
+    // The workers.dev copy of the site keeps the count; the pages.dev copy reads it from there.
+    const COUNTER_URL = "https://kagaya-lab.kagaya81.workers.dev/api/visits";
     // The count is kept by worker.js on Cloudflare; it stays hidden if that isn't reachable.
     (async () => {
       let seen = false;
       try { seen = localStorage.getItem("kl-visited") === "1"; } catch (e) {}
       try {
-        const res = await fetch("/api/visits", { method: seen ? "GET" : "POST" });
+        const res = await fetch(COUNTER_URL, { method: seen ? "GET" : "POST" });
         if (!res.ok) return;
         const { count } = await res.json();
         if (typeof count !== "number") return;
