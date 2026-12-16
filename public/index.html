@@ -698,6 +698,18 @@
         links: [{ label: "Open", url: "https://claude.ai/artifact/GawpWjVLtEb3YVBzt1YWVP", icon: "open" }]
       },
       {
+        title: "Aurelle of Tampines: D1 show flat",
+        coverTitle: "D1 show flat",
+        coverSub: "Walk through in 3D",
+        cover: "showflat", coverColor: "#F6E3C6", coverText: "#252320",
+        badge: "Walk around!",
+        arrowNote: "↖ step inside!",
+        desc: "Walk through a 4-bedroom, 95 sqm Type D1 unit in first person, built from its floor plan. Switch to plan or dollhouse view to see the whole layout.",
+        note: "Best on a recent laptop or desktop browser.",
+        tags: ["3d", "interior design", "walkthrough", "webgpu"],
+        links: [{ label: "Take the tour", url: "https://aot-d1-walkthrough.pages.dev/", icon: "open" }]
+      },
+      {
         title: "HDB Home Twin",
         coverTitle: "HDB Home Twin",
         coverSub: "Smart home, in 3D",
@@ -825,6 +837,32 @@
         const [cx, cy] = P(6, 5, 3.6).split(",").map(Number);
         s += `<ellipse cx="${cx}" cy="${cy}" rx="190" ry="58" fill="none" stroke="#14233A" stroke-width="5" stroke-dasharray="14 10"/>`;
         s += `<polygon points="${cx + 182},${cy - 14} ${cx + 206},${cy + 6} ${cx + 176},${cy + 14}" fill="#14233A"/>`;
+      } else if (kind === "showflat") {
+        // dollhouse cut-away of a 4-bedroom flat: floor, walls, beds, sofa and dining table
+        const wall = ["#FFFFFF","#F2EEE6","#DED6C8"], low = ["#FFFFFF","#EFE9DE","#D9D0C0"];
+        const bedC = ["#FFFFFF","#EDEDED","#D5D5D5"], pillow = [["#9CCBF0","#6AA6DB","#4682BC"],["#F6B9C4","#E58C9D","#C4677A"],["#A4E0C4","#6FC4A2","#479F7F"],["#F7CD52","#E3AD2C","#C38F16"]];
+        const items = [];
+        const add = (b, c) => items.push([...b, c]);
+        // back walls (full height)
+        add([0, 0, 12, 0.3, 0, 2.6], wall); add([0, 0, 0.3, 9, 0, 2.6], wall);
+        // interior walls
+        add([4, 0.3, 4.3, 4.5, 0, 2.6], wall); add([8, 0.3, 8.3, 4.5, 0, 2.6], wall);
+        add([0.3, 4.5, 4, 4.8, 0, 2.6], wall); add([8.3, 4.5, 12, 4.8, 0, 2.6], wall);
+        add([4, 6.2, 4.3, 9, 0, 2.6], wall);
+        // cut-away front walls (low)
+        add([0.3, 8.7, 12, 9, 0, 0.5], low); add([11.7, 0.3, 12, 8.7, 0, 0.5], low);
+        // beds with pillows, one per bedroom
+        [[0.8,0.9],[4.9,0.9],[8.9,0.9],[0.8,5.4]].forEach(([x,y], i) => {
+          add([x, y, x + 2.4, y + 2.9, 0, 0.6], bedC);
+          add([x + 0.3, y + 0.2, x + 2.1, y + 0.8, 0.6, 0.85], pillow[i]);
+        });
+        // living room: sofa, coffee table, dining table
+        add([5.2, 7.6, 9.6, 8.5, 0, 0.7], ["#7FA0C9","#5E82B0","#466A96"]);
+        add([5.2, 7.6, 9.6, 8.0, 0.7, 1.3], ["#7FA0C9","#5E82B0","#466A96"]);
+        add([6.4, 5.9, 8.4, 6.9, 0, 0.45], ["#C58A5A","#A8703F","#8A5A30"]);
+        add([9.4, 5.4, 11.2, 7.2, 0, 0.8], ["#D9B27C","#BD945D","#9C7442"]);
+        s += box(0, 0, 12, 9, -0.35, 0, ["#E9D3A8","#D3B98A","#B99D6E"]);
+        items.sort((a, b) => (a[2] + a[3]) - (b[2] + b[3])).forEach(b => s += box(b[0], b[1], b[2], b[3], b[4], b[5], b[6]));
       } else if (kind === "home") {
         s += box(0, 0, 10, 10, -0.5, 0, ["#E9DCC4","#D6C5A6","#BFAA86"]);
         s += box(0, 0, 10, 0.4, 0, 5, ["#FFFFFF","#F2EEE6","#E0D9CC"]);
@@ -838,7 +876,7 @@
         s += box(7.1, 0.8, 8.9, 2.4, 3.2, 3.9, ["#FFE08A","#FFD25A","#E8B93A"]);
         s += box(4.9, 3.9, 5.5, 4.5, 0.9, 1.6, ["#A4E0C4","#6FC4A2","#479F7F"]);
       }
-      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="translate(40,${kind === "tower" ? 250 : kind === "home" ? 170 : kind === "maths" ? 190 : kind === "scorm" ? 150 : 110})">${s}</g></svg>`;
+      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="${kind === "showflat" ? "translate(-25,45) scale(1.05)" : `translate(40,${kind === "tower" ? 250 : kind === "home" ? 170 : kind === "maths" ? 190 : kind === "scorm" ? 150 : 110})`}">${s}</g></svg>`;
     }
 
     function coverHTML(p) {
