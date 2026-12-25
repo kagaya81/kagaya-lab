@@ -675,6 +675,18 @@
         note: "Runs on free hosting, so the first load can take up to a minute."
       },
       {
+        group: "Game-based learning",
+        title: "Cozy Cottage Studio",
+        coverTitle: "Cozy Cottage Studio",
+        coverSub: "Study, earn, decorate",
+        cover: "cottage", coverColor: "#BFE3EC", coverText: "#252320",
+        badge: "New!",
+        arrowNote: "↖ visit the island!",
+        desc: "Build an island home while you study building services. Pick a book from the cottage shelf, take its quizzes and challenges, then spend the coins you earn on your house, garden and character.",
+        tags: ["game", "building services", "quiz", "3d"],
+        links: [{ label: "Play", url: "https://cozy-teaching-learning-game.onrender.com/", icon: "open" }]
+      },
+      {
         group: "E-learning modules",
         title: "SCORM courses with interactive 3D",
         coverTitle: "Interactive 3D lessons",
@@ -708,6 +720,18 @@
         note: "Best on a recent laptop or desktop browser.",
         tags: ["3d", "interior design", "walkthrough", "webgpu"],
         links: [{ label: "Take the tour", url: "https://aot-d1-walkthrough.pages.dev/", icon: "open" }]
+      },
+      {
+        title: "Aurelle of Tampines: Home Studio",
+        coverTitle: "Home Studio",
+        coverSub: "Nine units to furnish",
+        cover: "studio", coverColor: "#DDE7D3", coverText: "#252320",
+        badge: "Design mode!",
+        arrowNote: "↖ try your furniture!",
+        desc: "Walk through nine condo unit types in 3D, from 78 to 126 sqm, then plan the furniture. Add pieces from a catalogue or type in your own sizes, check that they fit, try wall colours and get a shopping list.",
+        note: "Unofficial, with estimated sizes. Measure on site before you buy.",
+        tags: ["3d", "interior design", "space planning", "webgpu"],
+        links: [{ label: "Start designing", url: "https://aot-home-studio.pages.dev/", icon: "open" }]
       },
       {
         title: "HDB Home Twin",
@@ -837,6 +861,40 @@
         const [cx, cy] = P(6, 5, 3.6).split(",").map(Number);
         s += `<ellipse cx="${cx}" cy="${cy}" rx="190" ry="58" fill="none" stroke="#14233A" stroke-width="5" stroke-dasharray="14 10"/>`;
         s += `<polygon points="${cx + 182},${cy - 14} ${cx + 206},${cy + 6} ${cx + 176},${cy + 14}" fill="#14233A"/>`;
+      } else if (kind === "cottage") {
+        // cottage and garden on a small island
+        const [ix, iy] = P(6, 6, -0.6).split(",").map(Number);
+        s += `<ellipse cx="${ix}" cy="${iy + 14}" rx="232" ry="122" fill="#8CCBDD"/><ellipse cx="${ix}" cy="${iy + 6}" rx="212" ry="108" fill="#F2DDA9" stroke="#252320" stroke-width="1.6"/><ellipse cx="${ix}" cy="${iy - 6}" rx="184" ry="90" fill="#93C47A" stroke="#252320" stroke-width="1.6"/>`;
+        const poly = (a, f) => `<polygon points="${a.map(q => P(...q)).join(" ")}" fill="${f}" stroke="#252320" stroke-width="1.6" stroke-linejoin="round"/>`;
+        const tree = (x, y) => { const [a, b] = P(x, y).split(",").map(Number); return `<rect x="${a - 4}" y="${b - 22}" width="8" height="24" fill="#8A5A30" stroke="#252320" stroke-width="1.6"/><circle cx="${a}" cy="${b - 42}" r="25" fill="#5D9A5B" stroke="#252320" stroke-width="1.6"/>`; };
+        s += tree(2.2, 5.4) + tree(7.2, 1.8);
+        // walls, gable and roof (ridge runs along x)
+        s += poly([[3.6,7.6,0],[8,7.6,0],[8,7.6,3],[3.6,7.6,3]], "#FFF6E3");
+        s += poly([[8,3.6,0],[8,7.6,0],[8,7.6,3],[8,5.6,5.4],[8,3.6,3]], "#EBD9B8");
+        s += poly([[3.2,8,2.6],[8.3,8,2.6],[8.3,5.6,5.6],[3.2,5.6,5.6]], "#D97B5E");
+        s += poly([[8.3,8,2.6],[8.3,5.6,5.6],[8.3,3.2,2.6],[8.3,3.6,2.6],[8.3,5.6,5.1],[8.3,7.6,2.6]], "#A9543B");
+        // door, windows and path
+        s += poly([[5.3,7.6,0],[6.3,7.6,0],[6.3,7.6,1.9],[5.3,7.6,1.9]], "#5D7A52");
+        s += poly([[4,7.6,1],[4.9,7.6,1],[4.9,7.6,1.9],[4,7.6,1.9]], "#FFE08A") + poly([[6.8,7.6,1],[7.6,7.6,1],[7.6,7.6,1.9],[6.8,7.6,1.9]], "#FFE08A");
+        s += poly([[8,5,1.1],[8,6.2,1.1],[8,6.2,2.2],[8,5,2.2]], "#FFE08A");
+        s += poly([[5.3,7.7,0],[6.3,7.7,0],[6.3,10,0],[5.3,10,0]], "#E9D3A8");
+        // vegetable beds and a tree in front
+        s += box(8.9, 5.2, 10.4, 6.2, 0, 0.35, ["#8A5A30","#6E4422","#5A371B"]) + box(8.9, 6.7, 10.4, 7.7, 0, 0.35, ["#8A5A30","#6E4422","#5A371B"]);
+        [[9.3,5.7],[10,5.7],[9.3,7.2],[10,7.2]].forEach(([x,y]) => { const [a, b] = P(x, y, 0.5).split(","); s += `<circle cx="${a}" cy="${b}" r="8" fill="#7CC36A" stroke="#252320" stroke-width="1.4"/>`; });
+        s += tree(3.2, 9.6);
+      } else if (kind === "studio") {
+        // furniture being placed on a gridded floor plan, with a size line
+        s += box(0, 0, 11, 9, -0.35, 0, ["#FFFDF8","#D9D0C0","#C4B9A4"]);
+        for (let i = 1; i < 11; i++) s += `<polyline points="${P(i,0)} ${P(i,9)}" stroke="#B9CBD6" stroke-width="1.4"/>`;
+        for (let i = 1; i < 9; i++) s += `<polyline points="${P(0,i)} ${P(11,i)}" stroke="#B9CBD6" stroke-width="1.4"/>`;
+        s += box(0, 0, 11, 0.3, 0, 2.4, ["#FFFFFF","#F2EEE6","#DED6C8"]) + box(0, 0.3, 0.3, 9, 0, 2.4, ["#FFFFFF","#F2EEE6","#DED6C8"]);
+        s += box(1, 1, 3.6, 4.2, 0, 0.6, ["#FFFFFF","#EDEDED","#D5D5D5"]) + box(1.2, 1.2, 3.4, 1.9, 0.6, 0.9, ["#F6B9C4","#E58C9D","#C4677A"]);
+        s += box(6, 1, 10, 1.9, 0, 1.4, ["#8FB07F","#6F9160","#557548"]) + box(6, 1.9, 10, 2.7, 0, 0.7, ["#A3C293","#7E9F6F","#5F7F52"]);
+        s += box(7, 3.7, 9, 4.7, 0, 0.5, ["#C58A5A","#A8703F","#8A5A30"]);
+        // the piece being placed: dashed footprint, armchair lifted above it
+        s += `<polygon points="${P(3.9,5.6)} ${P(6.3,5.6)} ${P(6.3,8)} ${P(3.9,8)}" fill="#E5B752" fill-opacity=".45" stroke="#C86D51" stroke-width="3.5" stroke-dasharray="9 6"/>`;
+        s += box(4.1, 5.8, 6.1, 6.4, 1.1, 2.7, ["#F7CD52","#E3AD2C","#C38F16"]) + box(4.1, 6.4, 6.1, 7.8, 1.1, 1.9, ["#F9DA7C","#E3AD2C","#C38F16"]);
+        s += `<polyline points="${P(7.2,5.6)} ${P(7.2,8)}" stroke="#C86D51" stroke-width="4"/><polyline points="${P(6.8,5.6)} ${P(7.6,5.6)}" stroke="#C86D51" stroke-width="4"/><polyline points="${P(6.8,8)} ${P(7.6,8)}" stroke="#C86D51" stroke-width="4"/>`;
       } else if (kind === "showflat") {
         // dollhouse cut-away of a 4-bedroom flat: floor, walls, beds, sofa and dining table
         const wall = ["#FFFFFF","#F2EEE6","#DED6C8"], low = ["#FFFFFF","#EFE9DE","#D9D0C0"];
@@ -876,7 +934,7 @@
         s += box(7.1, 0.8, 8.9, 2.4, 3.2, 3.9, ["#FFE08A","#FFD25A","#E8B93A"]);
         s += box(4.9, 3.9, 5.5, 4.5, 0.9, 1.6, ["#A4E0C4","#6FC4A2","#479F7F"]);
       }
-      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="${kind === "showflat" ? "translate(-25,45) scale(1.05)" : `translate(40,${kind === "tower" ? 250 : kind === "home" ? 170 : kind === "maths" ? 190 : kind === "scorm" ? 150 : 110})`}">${s}</g></svg>`;
+      return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="${bg}"/><g transform="${kind === "showflat" ? "translate(-25,45) scale(1.05)" : `translate(40,${kind === "tower" ? 250 : kind === "home" ? 170 : kind === "cottage" ? 112 : kind === "studio" ? 128 : kind === "maths" ? 190 : kind === "scorm" ? 150 : 110})`}">${s}</g></svg>`;
     }
 
     function coverHTML(p) {
